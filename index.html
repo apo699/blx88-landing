@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BLX88 | สมัครสมาชิก</title>
+
+  <!-- =========================
+       CSS: อยู่ใน <style> ตรงนี้
+       ========================= -->
+  <style>
+    :root{
+      --cyan:#22F7FF;
+      --mag:#FF2BD6;
+      --purple:#7B5CFF;
+      --bg:#05060a;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    }
+
+    /* ฉากหลังรอบๆโปสเตอร์ */
+    .page{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      background:
+        radial-gradient(900px 700px at 15% 10%, rgba(34,247,255,.14), transparent 55%),
+        radial-gradient(900px 700px at 85% 25%, rgba(255,43,214,.12), transparent 55%),
+        #05060a;
+      padding: 18px 0;
+    }
+
+    /* กล่องโปสเตอร์ */
+    .posterWrap{
+      width: min(520px, 100vw);
+      border-radius: 18px;
+      overflow:hidden;
+      background:#000;
+      box-shadow: 0 30px 120px rgba(0,0,0,.55);
+      position: relative;
+
+      /* ✅ กันพื้นที่ด้านล่างไว้ไม่ให้ปุ่ม fixed ทับรูป */
+      padding-bottom: 110px;
+    }
+
+    .posterImg{
+      display:block;
+      width:100%;
+      height:auto;
+      user-select:none;
+      -webkit-user-drag:none;
+    }
+
+    /* =========================
+       CTA BUTTON (ปุ่ม)
+       - ใช้ position: fixed เพื่อให้อยู่ติดจอ
+       - จัดให้อยู่กลางด้วย left:50% + translateX(-50%)
+       ========================= */
+    .cta{
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      width: min(520px, 92vw);
+      height: 74px;
+      z-index: 50;
+
+      display:flex;
+      align-items:center;
+      justify-content:center;
+
+      border-radius: 999px;
+      text-decoration:none;
+      -webkit-tap-highlight-color: transparent;
+
+      font-weight: 1000;
+      font-size: 26px;          /* ✅ ตัวอักษรใหญ่ขึ้น */
+      letter-spacing: .3px;
+      color: #071018;
+
+      /* ✅ สีปุ่ม cyberpunk ให้ดู “น่ากด” (สว่างขึ้น) */
+      background:
+        radial-gradient(120% 180% at 20% 0%, rgba(255,255,255,.35), transparent 45%),
+        linear-gradient(90deg, var(--cyan) 0%, var(--purple) 45%, var(--mag) 100%);
+      border: 1px solid rgba(255,255,255,.18);
+
+      /* ✅ ไม่ใช้แสงเรืองฟุ้งๆ แต่คุมมิติให้ปุ่มดูหนา */
+      box-shadow:
+        0 18px 70px rgba(0,0,0,.55),
+        0 0 0 3px rgba(34,247,255,.22) inset,
+        0 0 0 7px rgba(255,43,214,.16) inset;
+
+      /* ✅ จุดสำคัญ: transform เริ่มต้นต้องมี translateX(-50%) เพื่อให้อยู่กลาง */
+      transform: translateX(-50%);
+      transition: transform .22s ease, opacity .22s ease, filter .22s ease;
+    }
+
+    /* shimmer เบาๆ (ลูกเล่นนิดเดียว ไม่ใช่ glow) */
+    .cta::before{
+      content:"";
+      position:absolute;
+      inset: 3px;
+      border-radius: 999px;
+      background: linear-gradient(110deg,
+        transparent 0%,
+        rgba(255,255,255,.65) 22%,
+        rgba(255,255,255,.18) 40%,
+        transparent 60%);
+      transform: translateX(-60%);
+      opacity: .75;
+      filter: blur(1px);
+      animation: shine 2.1s ease-in-out infinite;
+      pointer-events:none;
+      mix-blend-mode: overlay;
+    }
+
+    @keyframes shine{
+      0%   { transform: translateX(-60%); opacity: .40; }
+      40%  { opacity: .95; }
+      100% { transform: translateX(65%); opacity: .45; }
+    }
+
+    /* ✅ Pulse แบบ cyberpunk (ไม่เพิ่มแสงเรือง) */
+    @keyframes cyberPulse{
+      0%   { transform: translateX(-50%) scale(1);    filter: brightness(1); }
+      50%  { transform: translateX(-50%) scale(1.03); filter: brightness(1.12); }
+      100% { transform: translateX(-50%) scale(1);    filter: brightness(1); }
+    }
+    .cta.pulse{
+      animation: cyberPulse 2.6s ease-in-out infinite;
+    }
+
+    /* ✅ สำคัญมาก: สถานะตอน scroll ต้อง “คง translateX(-50%)” ตลอด */
+    .cta.is-down{
+      transform: translateX(-50%) translateY(10px) scale(0.985);
+      opacity: .92;
+    }
+    .cta.is-up{
+      transform: translateX(-50%) translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* เวลากดให้ฟีลแน่น */
+    .cta:active{
+      transform: translateX(-50%) scale(0.992);
+      filter: brightness(1.10);
+    }
+
+    /* Desktop padding */
+    @media (min-width: 820px){
+      .page{ padding: 22px 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="posterWrap">
+      <!-- ✅ รูปโปสเตอร์ทั้งก้อน -->
+      <img class="posterImg" src="bg.jpg" alt="BLX88 Promotion" />
+    </section>
+
+    <!-- ✅ ปุ่มเดียว: สมัครสมาชิก -->
+    <a class="cta pulse" href="https://www.betlux88.com/register?wku=blx88v1">
+      สมัครสมาชิก
+    </a>
+  </main>
+
+  <!-- =========================
+       JS: วางใต้ </main> ก่อน </body> (ตรงนี้แหละ)
+       ✅ JS ไม่เขียน transform ทับแล้ว
+       ✅ แค่สลับ class: is-down / is-up
+       ========================= -->
+  <script>
+    (function(){
+      const btn = document.querySelector('.cta');
+      if(!btn) return;
+
+      let lastY = window.scrollY;
+      let ticking = false;
+
+      function onScroll(){
+        const y = window.scrollY;
+
+        if (y > lastY + 6){
+          btn.classList.add('is-down');
+          btn.classList.remove('is-up');
+        } else if (y < lastY - 6){
+          btn.classList.add('is-up');
+          btn.classList.remove('is-down');
+        }
+
+        lastY = y;
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', function(){
+        if(!ticking){
+          requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive:true });
+    })();
+  </script>
+
+</body>
+</html>
